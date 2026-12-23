@@ -36,3 +36,14 @@ vim.filetype.add({
     [".*/simulations/.*%.ini"] = "omnetini",
   },
 })
+
+-- No reserved command-line row: the lualine bar sits on the very last line of the window
+-- (noice shows the command line as a popup instead)
+vim.opt.cmdheight = 0
+
+-- Tighter gutter: drop snacks' always-reserved 2-cell left sign slot (git signs on the right stay)
+vim.api.nvim_create_autocmd({ "BufWinEnter", "FileType" }, {
+  callback = function(ev)
+    vim.b[ev.buf].snacks_statuscolumn_left = false
+  end,
+})
